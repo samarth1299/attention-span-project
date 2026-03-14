@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///Users/samarth/Downloads/folio_v2_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folio — Attention Trainer</title>
+<link href="./Folio — Attention Trainer_files/css2" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#f8f5f0;
+  --paper2:#f0ece3;
+  --paper3:#e8e2d8;
+  --ink:#1c1916;
+  --ink2:#3a3530;
+  --ink3:#7a7268;
+  --ink4:#b0a898;
+  --rule:#ddd5c8;
+  --accent:#8b3a1a;
+  --accent-bg:rgba(139,58,26,0.07);
+  --green:#2d6b3a;
+  --green-bg:rgba(45,107,58,0.08);
+  --amber:#8b6b1a;
+  --amber-bg:rgba(139,107,26,0.08);
+  --red:#8b1a1a;
+  --red-bg:rgba(139,26,26,0.08);
+  --serif:'Lora',Georgia,serif;
+  --body:'Crimson Pro',Georgia,serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html,body{min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:block;animation:sIn .3s ease}
+@keyframes sIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.page{max-width:660px;margin:0 auto;padding:60px 36px}
+@media(max-width:580px){.page{padding:44px 20px}}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink4);text-transform:uppercase;display:block;margin-bottom:20px}
+h1{font-family:var(--serif);font-size:clamp(38px,7vw,60px);font-weight:500;line-height:1.1;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.subtitle{color:var(--ink3);font-size:17px;font-weight:300;line-height:1.8;margin-top:14px;max-width:480px}
+hr.rule{border:none;border-top:1px solid var(--rule);margin:36px 0}
+
+/* ── BUTTONS ── */
+.btn{display:inline-block;border:none;cursor:pointer;transition:all .18s;font-family:var(--body)}
+.btn-primary{background:var(--ink);color:var(--paper);padding:13px 32px;font-size:16px;border-radius:3px}
+.btn-primary:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-primary:disabled{background:var(--ink4);cursor:not-allowed;transform:none}
+.btn-ghost{background:none;border:1px solid var(--rule);color:var(--ink2);padding:11px 24px;font-size:15px;border-radius:3px}
+.btn-ghost:hover{border-color:var(--ink3);color:var(--ink)}
+.btn-sm{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4);background:none;border:none;cursor:pointer;padding:4px 0;transition:color .15s}
+.btn-sm:hover{color:var(--ink2)}
+
+/* ── HOME ── */
+.home-hd{border-bottom:1px solid var(--rule);padding-bottom:32px;margin-bottom:40px}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:40px}
+.info-cell{background:var(--paper);padding:20px 18px}
+.info-num{font-family:var(--serif);font-size:28px;font-weight:500;color:var(--accent);display:block;line-height:1}
+.info-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4);margin-top:4px;display:block}
+
+.phase-block{margin-bottom:32px;padding:24px 22px;border:1px solid var(--rule);border-radius:4px}
+.phase-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:8px;display:block}
+.phase-title{font-family:var(--serif);font-size:20px;font-weight:500;margin-bottom:6px}
+.phase-desc{font-size:15px;color:var(--ink3);line-height:1.7}
+
+.start-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.start-note{font-size:14px;color:var(--ink4);font-style:italic}
+
+/* ── CPT CALIBRATION ── */
+.cpt-wrap{max-width:660px;margin:0 auto;padding:60px 36px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cpt-title{font-family:var(--serif);font-size:26px;font-weight:500;text-align:center;margin-bottom:10px}
+.cpt-sub{font-size:15px;color:var(--ink3);text-align:center;margin-bottom:48px;line-height:1.7}
+.cpt-arena{width:220px;height:220px;border:1px solid var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--paper2);position:relative;margin:0 auto 32px}
+.cpt-letter{font-family:var(--serif);font-size:72px;font-weight:600;color:var(--ink);user-select:none;transition:opacity .1s}
+.cpt-letter.flash{opacity:0}
+.cpt-tap-btn{background:var(--ink);color:var(--paper);border:none;width:100%;padding:18px;font-family:var(--serif);font-size:18px;cursor:pointer;border-radius:3px;margin-bottom:16px;transition:background .15s}
+.cpt-tap-btn:hover{background:var(--ink2)}
+.cpt-tap-btn:active{background:var(--accent)}
+.cpt-progress{width:100%;height:3px;background:var(--rule);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.cpt-prog-fill{height:100%;background:var(--accent);transition:width .1s linear}
+.cpt-hint{font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:.15em;text-align:center}
+.cpt-score{font-family:var(--mono);font-size:12px;color:var(--ink3);text-align:center;min-height:20px;margin-top:8px}
+
+/* ── CALIBRATION RESULTS ── */
+.cal-result{text-align:center;max-width:520px;margin:0 auto;padding:60px 36px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal-circle{width:140px;height:140px;border-radius:50%;border:2px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 32px;background:var(--paper2)}
+.cal-ms{font-family:var(--serif);font-size:38px;font-weight:500;color:var(--accent);line-height:1}
+.cal-ms-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ink4);text-transform:uppercase;margin-top:4px}
+.cal-grade{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:8px}
+.cal-desc{font-size:15px;color:var(--ink3);line-height:1.7;margin-bottom:32px;max-width:380px}
+.cal-detail-row{display:flex;gap:12px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
+.cal-chip{background:var(--paper2);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;text-align:center}
+.cal-chip-val{font-family:var(--serif);font-size:22px;font-weight:500;display:block;line-height:1}
+.cal-chip-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);display:block;margin-top:2px}
+
+/* ── SESSION CONFIG ── */
+.cfg-page{max-width:660px;margin:0 auto;padding:60px 36px}
+.cfg-hd{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:36px}
+.cfg-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink4);display:block;margin-bottom:14px}
+.len-row{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap}
+.len-btn{background:none;border:1px solid var(--rule);padding:12px 20px;border-radius:3px;cursor:pointer;font-family:var(--body);font-size:15px;color:var(--ink2);transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.len-btn .n{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1}
+.len-btn .l{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--ink4);text-transform:uppercase}
+.len-btn.active,.len-btn:hover{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.len-btn.active .l,.len-btn:hover .l{color:var(--accent)}
+
+.cat-list{margin-bottom:36px}
+.cat-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer;transition:all .15s}
+.cat-item:first-child{border-top:1px solid var(--rule)}
+.cat-cb{width:20px;height:20px;border:1.5px solid var(--rule);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s}
+.cat-item.sel .cat-cb{background:var(--accent);border-color:var(--accent);color:white}
+.cat-icon{font-size:20px}
+.cat-name{font-family:var(--serif);font-size:17px;font-weight:500;flex:1}
+.cat-n{font-family:var(--mono);font-size:10px;color:var(--ink4)}
+
+.complexity-indicator{background:var(--paper2);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;margin-bottom:32px;display:flex;align-items:center;gap:16px}
+.ci-icon{font-size:22px}
+.ci-text{flex:1}
+.ci-title{font-family:var(--serif);font-size:16px;font-weight:500}
+.ci-sub{font-size:14px;color:var(--ink3);line-height:1.6}
+.ci-bar{width:80px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden;flex-shrink:0}
+.ci-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .4s ease}
+
+/* ── LEARN SCREEN ── */
+.learn-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 36px;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+@media(max-width:580px){.learn-nav{padding:14px 18px}}
+.nav-left{display:flex;flex-direction:column;gap:2px}
+.nav-counter{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink2)}
+.nav-cat{font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:.08em}
+.nav-right{text-align:right}
+.nav-span-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ink4);text-transform:uppercase}
+.nav-span-val{font-family:var(--serif);font-size:20px;font-weight:500;display:block;line-height:1;margin-top:2px}
+
+.prog-strip{height:2px;background:var(--rule)}
+.prog-fill{height:100%;background:var(--accent);transition:width .5s ease}
+
+/* Complexity badge */
+.complexity-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid;margin-bottom:24px}
+.cb-1{color:var(--green);border-color:rgba(45,107,58,.25);background:var(--green-bg)}
+.cb-2{color:var(--amber);border-color:rgba(139,107,26,.25);background:var(--amber-bg)}
+.cb-3{color:var(--accent);border-color:rgba(139,58,26,.25);background:var(--accent-bg)}
+.cb-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* Reading card */
+.read-card{padding:52px 48px 48px}
+@media(max-width:580px){.read-card{padding:32px 20px 32px}}
+.card-cat{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink4);margin-bottom:20px;display:block}
+.card-title{font-family:var(--serif);font-size:clamp(26px,5vw,42px);font-weight:500;line-height:1.15;letter-spacing:-.02em;margin-bottom:28px}
+.card-body{font-size:17px;font-weight:300;color:var(--ink2);line-height:1.9;margin-bottom:26px}
+.card-body.level-2{font-size:17px;line-height:1.85}
+.card-body.level-3{font-size:17px;line-height:1.85}
+.card-quote{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink2);line-height:1.5}
+.read-meta{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.read-timer{font-family:var(--mono);font-size:11px;color:var(--ink4);display:flex;align-items:center;gap:7px}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.optimal-hint{font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:.05em}
+.optimal-hint.good{color:var(--green)}
+.optimal-hint.fast{color:var(--amber)}
+
+.card-actions{margin-top:36px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* Quiz */
+.quiz-section{padding:48px 48px 48px}
+@media(max-width:580px){.quiz-section{padding:28px 20px}}
+.quiz-tag{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink4);margin-bottom:20px;display:block}
+.quiz-q{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.45;margin-bottom:28px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.quiz-opt{background:none;border:1px solid var(--rule);padding:13px 18px;text-align:left;font-family:var(--body);font-size:16px;color:var(--ink2);cursor:pointer;border-radius:3px;transition:all .15s;line-height:1.5}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-bg)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-fb{padding:14px 18px;border-radius:3px;font-size:15px;line-height:1.65;margin-bottom:24px;display:none}
+.quiz-fb.ok{background:var(--green-bg);border:1px solid rgba(45,107,58,.2);color:var(--green)}
+.quiz-fb.bad{background:var(--red-bg);border:1px solid rgba(139,26,26,.2);color:var(--red)}
+
+/* Self-rate */
+.rate-section{padding:48px 48px}
+@media(max-width:580px){.rate-section{padding:28px 20px}}
+.rate-title{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:8px}
+.rate-sub{font-size:15px;color:var(--ink3);margin-bottom:32px;font-weight:300}
+.rate-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.rate-btn{flex:1;min-width:90px;border:1px solid var(--rule);background:none;padding:20px 12px;border-radius:3px;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rate-btn .em{font-size:26px}
+.rate-btn .rl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);text-align:center}
+.rate-btn:hover{border-color:var(--accent);background:var(--accent-bg)}
+.rate-btn:hover .rl{color:var(--accent)}
+.rate-hint{font-size:13px;color:var(--ink4);font-style:italic;text-align:center}
+
+/* Vigilance Decrement strip */
+.vd-strip{padding:0 48px 32px;display:flex;gap:4px;align-items:flex-end;height:56px}
+@media(max-width:580px){.vd-strip{padding:0 20px 24px}}
+.vd-bar{flex:1;border-radius:2px 2px 0 0;min-height:3px;transition:all .3s ease}
+
+/* ── RESULTS ── */
+.results-hd{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:40px}
+.results-title{font-family:var(--serif);font-size:clamp(32px,6vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.results-title em{font-style:italic;color:var(--accent)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-bottom:40px}
+.stat-cell{background:var(--paper);padding:22px 16px;text-align:center}
+.stat-n{font-family:var(--serif);font-size:34px;font-weight:500;display:block;line-height:1;margin-bottom:5px}
+.stat-l{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4)}
+
+.section-hd{font-family:var(--mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink4);margin-bottom:14px;display:block}
+
+.timeline-rows{margin-bottom:40px}
+.tl-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.tl-name{font-size:14px;color:var(--ink2);width:170px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body)}
+.tl-bg{flex:1;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.tl-fill{height:100%;border-radius:3px;transition:width .7s ease}
+.tl-lbl{font-family:var(--mono);font-size:10px;color:var(--ink4);width:26px;text-align:right}
+
+.verdict-box{border:1px solid var(--rule);padding:26px 26px;border-radius:3px;background:var(--paper2);margin-bottom:36px}
+.verdict-ey{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px}
+.verdict-text{font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--ink2)}
+
+/* Trend section */
+.trend-section{margin-bottom:40px}
+.trend-bars{display:flex;align-items:flex-end;gap:5px;height:64px;margin-bottom:6px}
+.tr-bar{flex:1;border-radius:2px 2px 0 0;min-height:4px;background:var(--rule);transition:all .6s ease}
+.tr-bar.cur{background:var(--accent)}
+.trend-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:.08em}
+
+/* Span improvement box */
+.span-box{background:var(--paper2);border:1px solid var(--rule);border-radius:3px;padding:22px 24px;margin-bottom:36px;display:flex;align-items:center;gap:20px}
+.span-arrow{font-size:28px}
+.span-text .span-val{font-family:var(--serif);font-size:22px;font-weight:500}
+.span-text .span-sub{font-size:14px;color:var(--ink3);margin-top:2px}
+
+.result-btns{display:flex;gap:12px;padding-top:28px;border-top:1px solid var(--rule);flex-wrap:wrap}
+
+/* tab-away */
+.tab-notice{display:none;position:fixed;top:0;left:0;right:0;background:var(--paper2);border-bottom:1px solid rgba(139,26,26,.25);padding:10px 24px;font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em;text-align:center;z-index:999;animation:slideD .3s ease}
+.tab-notice.show{display:block}
+@keyframes slideD{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+
+/* ── CPT RESULTS within the calibration page ── */
+.cpt-results-row{display:flex;gap:12px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="tab-notice" id="tabNotice">⚠ You navigated away — this card flagged as distracted</div>
+
+<!-- ════════════ HOME ════════════ -->
+<div class="screen active" id="sHome">
+<div class="page">
+  <div class="home-hd">
+    <span class="eyebrow">Folio · Attention Trainer</span>
+    <h1>Train your<br><em>attention span.</em></h1>
+    <p class="subtitle">Calibrated to your reaction time. Adaptive to your focus. Built on CPT and A-span research.</p>
+  </div>
+
+  <div class="info-grid" id="homeStats">
+    <div class="info-cell">
+      <span class="info-num" id="hBaseline">703ms</span>
+      <span class="info-lbl">Baseline RT (ms)</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-num" id="hSpan">6s</span>
+      <span class="info-lbl">Avg Focus Span (s)</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-num" id="hSessions">3</span>
+      <span class="info-lbl">Sessions Done</span>
+    </div>
+    <div class="info-cell">
+      <span class="info-num" id="hImprovement" style="color: var(--green);">+40%</span>
+      <span class="info-lbl">Span Trend</span>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <span class="phase-num">Phase 1 · Once</span>
+    <div class="phase-title">CPT Calibration</div>
+    <p class="phase-desc">A 60-second Continuous Performance Test adapted from clinical neuropsychology. Measures your baseline reaction time and variability — the two core metrics used to assess sustained attention. Runs once, updates if you re-calibrate.</p>
+  </div>
+  <div class="phase-block">
+    <span class="phase-num">Phase 2 · Each session</span>
+    <div class="phase-title">Adaptive Reading + Recall</div>
+    <p class="phase-desc">Text length and complexity adjust to your current attention span — starting within your comfort zone and incrementally expanding it. Vigilance decrement (performance drop over time) is tracked per session as your real attention curve.</p>
+  </div>
+  <div class="phase-block">
+    <span class="phase-num">Phase 3 · Ongoing</span>
+    <div class="phase-title">Progressive Overload</div>
+    <p class="phase-desc">Like gym training, each session adds slightly more cognitive load. As your measured span grows, complexity increases — keeping you in the "desirable difficulty" zone where real adaptation happens.</p>
+  </div>
+
+  <hr class="rule">
+  <div class="start-row" id="homeActions"><button class="btn btn-primary" onclick="goConfig()">Start a session →</button><button class="btn btn-ghost" style="margin-left:10px" onclick="showScreen(&#39;sCPT&#39;);prepareCPT()">Re-calibrate</button></div>
+</div>
+</div>
+
+<!-- ════════════ CPT CALIBRATION ════════════ -->
+<div class="screen" id="sCPT">
+<div class="cpt-wrap">
+  <div style="max-width:480px;width:100%;text-align:center">
+    <h2 class="cpt-title">Reaction Time Calibration</h2>
+    <p class="cpt-sub">Letters will flash one at a time.<br><strong>Tap the button ONLY when you see the letter X.</strong><br>Ignore all other letters. This runs for 60 seconds.</p>
+    <div class="cpt-arena">
+      <div class="cpt-letter" id="cptLetter" style="opacity:0">—</div>
+    </div>
+    <div class="cpt-progress"><div class="cpt-prog-fill" id="cptProgFill" style="width:0%"></div></div>
+    <div class="cpt-hint" id="cptHint" style="margin-bottom:16px">Press Start when ready</div>
+    <div class="cpt-score" id="cptLive"></div>
+    <button class="cpt-tap-btn" id="cptTapBtn" onclick="cptTap()">Tap here when you see  X</button>
+    <button class="btn btn-primary" id="cptStartBtn" onclick="startCPT()">Start Calibration</button>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ CPT RESULTS ════════════ -->
+<div class="screen" id="sCPTResult">
+<div class="cal-result">
+  <div class="cal-circle">
+    <span class="cal-ms" id="crRT">—</span>
+    <span class="cal-ms-lbl">avg RT (ms)</span>
+  </div>
+  <h2 class="cal-grade" id="crGrade"></h2>
+  <p class="cal-desc" id="crDesc"></p>
+  <div class="cpt-results-row" id="crChips"></div>
+  <button class="btn btn-primary" onclick="goConfig()" style="margin-bottom:14px;width:100%;max-width:300px">Start a Session →</button>
+  <button class="btn-sm" onclick="startCPT(); showScreen(&#39;sCPT&#39;)">Re-run calibration</button>
+</div>
+</div>
+
+<!-- ════════════ SESSION CONFIG ════════════ -->
+<div class="screen" id="sConfig">
+<div class="cfg-page">
+  <div class="cfg-hd">
+    <span class="eyebrow">Session Setup</span>
+    <h2 style="font-family:var(--serif);font-size:32px;font-weight:500">Configure your session</h2>
+  </div>
+
+  <span class="cfg-label">Number of topics</span>
+  <div class="len-row" id="lenRow">
+    <button class="len-btn active" onclick="setLen(5,this)"><span class="n">5</span><span class="l">~10 min</span></button>
+    <button class="len-btn" onclick="setLen(10,this)"><span class="n">10</span><span class="l">~20 min</span></button>
+    <button class="len-btn" onclick="setLen(20,this)"><span class="n">20</span><span class="l">~40 min</span></button>
+    <button class="len-btn" onclick="setLen(0,this)"><span class="n">All</span><span class="l">full set</span></button>
+  </div>
+
+  <span class="cfg-label">Categories</span>
+  <div class="cat-list" id="cfgCatList"></div>
+
+  <div class="complexity-indicator" id="complexityInd" style="margin-top:24px">
+    <div class="ci-icon">📊</div>
+    <div class="ci-text">
+      <div class="ci-title" id="ciTitle">Complexity Level</div>
+      <div class="ci-sub" id="ciSub">Will adapt to your calibrated attention span</div>
+    </div>
+    <div class="ci-bar"><div class="ci-fill" id="ciFill" style="width:33%"></div></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px">
+    <button class="btn btn-primary" id="cfgStartBtn" onclick="beginSession()">Begin →</button>
+    <span class="btn-sm" id="cfgNote">5 topics · complexity level 1</span>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ LEARN ════════════ -->
+<div class="screen" id="sLearn">
+  <nav class="learn-nav">
+    <div class="nav-left">
+      <span class="nav-counter" id="navCount">1 / 10</span>
+      <span class="nav-cat" id="navCat"></span>
+    </div>
+    <div style="flex:1;padding:0 20px">
+      <div class="prog-strip"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+    <div class="nav-right">
+      <span class="nav-span-lbl">Focus span</span>
+      <span class="nav-span-val" id="navSpan">—</span>
+    </div>
+  </nav>
+
+  <!-- READING PHASE -->
+  <div id="phRead" class="card-phase-wrap" style="display:none">
+    <div class="read-card">
+      <div class="complexity-badge" id="compBadge"></div>
+      <span class="card-cat" id="rdCat"></span>
+      <h2 class="card-title" id="rdTitle"></h2>
+      <p class="card-body" id="rdBody"></p>
+      <blockquote class="card-quote" id="rdQuote"></blockquote>
+      <div class="read-meta">
+        <div class="read-timer"><span class="pulse-dot"></span><span id="rdTimer">0s</span></div>
+        <span class="optimal-hint" id="rdOptHint"></span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" onclick="goQuiz()">I've read this →</button>
+        <button class="btn-sm" onclick="skipCard()">Skip</button>
+      </div>
+    </div>
+    <!-- Vigilance decrement visual -->
+    <div class="vd-strip" id="vdStrip"></div>
+  </div>
+
+  <!-- QUIZ PHASE -->
+  <div id="phQuiz" class="card-phase-wrap" style="display:none">
+    <div class="quiz-section">
+      <span class="quiz-tag">Recall check</span>
+      <p class="quiz-q" id="qzQ"></p>
+      <div class="quiz-opts" id="qzOpts"></div>
+      <div class="quiz-fb" id="qzFb"></div>
+      <button class="btn btn-primary" id="qzNext" onclick="goRate()" style="display:none">Continue →</button>
+    </div>
+  </div>
+
+  <!-- RATE PHASE -->
+  <div id="phRate" class="card-phase-wrap" style="display:none">
+    <div class="rate-section">
+      <h3 class="rate-title">How present were you?</h3>
+      <p class="rate-sub">Your honest answer feeds the attention model.</p>
+      <div class="rate-row">
+        <button class="rate-btn" onclick="submitRating(3)"><span class="em">🧘</span><span class="rl">Fully<br>here</span></button>
+        <button class="rate-btn" onclick="submitRating(2)"><span class="em">🌊</span><span class="rl">Mostly<br>focused</span></button>
+        <button class="rate-btn" onclick="submitRating(1)"><span class="em">🌫</span><span class="rl">Mind<br>wandered</span></button>
+      </div>
+      <p class="rate-hint">This is private — only you see it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RESULTS ════════════ -->
+<div class="screen" id="sResults">
+<div class="page">
+  <div class="results-hd">
+    <span class="eyebrow">Session Complete</span>
+    <h2 class="results-title" id="rTitle">Your <em>session.</em></h2>
+  </div>
+
+  <div class="stats-grid" id="rStats"></div>
+
+  <div class="span-box" id="rSpanBox"></div>
+
+  <span class="section-hd">Vigilance curve — did focus hold over time?</span>
+  <div class="timeline-rows" id="rTimeline"></div>
+
+  <div class="verdict-box">
+    <div class="verdict-ey">Assessment</div>
+    <p class="verdict-text" id="rVerdict"></p>
+  </div>
+
+  <div class="trend-section" id="rTrendSec" style="display:none">
+    <span class="section-hd">Attention span trend across sessions</span>
+    <div class="trend-bars" id="rTrendBars"></div>
+    <div class="trend-meta"><span>older →</span><span>← this session</span></div>
+  </div>
+
+  <div class="result-btns">
+    <button class="btn btn-primary" onclick="goConfig()">New session</button>
+    <button class="btn btn-ghost" onclick="reviewMissed()">Review missed topics</button>
+    <button class="btn-sm" onclick="showScreen(&#39;sHome&#39;); loadHomeStats()">Home</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const TOPICS = [
+  {cat:"🔬 Science",name:"The Fermi Paradox",
+   bodies:{
+     1:"If the universe is vast and old, we should have detected alien civilizations by now. Yet there is only silence. This is the Fermi Paradox — the unsettling gap between expectation and observation.",
+     2:"The Fermi Paradox asks: if the galaxy is billions of years old and contains hundreds of billions of stars, many with habitable planets, where is everyone? The math strongly predicts we should have detected signals or visitors by now. Yet the universe remains silent. This gap between the numbers and reality is one of the most unresolved questions in science.",
+     3:"In 1950, physicist Enrico Fermi asked a simple question at lunch: 'Where is everybody?' If the universe contains billions of stars older than our sun, and a small fraction host planets capable of supporting life, and life tends to develop intelligence given enough time, then the galaxy should be teeming with civilizations — some far older and more advanced than ours. The Drake Equation formalizes this reasoning and produces estimates ranging from dozens to millions of detectable civilizations. Yet every search for extraterrestrial intelligence has returned silence. No signals. No probes. No megastructures. This absence is itself a profound datum — and explaining it has generated dozens of competing hypotheses."
+   },
+   quote:"The absence of evidence is itself a form of evidence.",
+   quiz:{q:"What makes the Fermi Paradox a 'paradox'?",opts:["We've found too many signals to analyze","Math predicts civilizations should exist, but we detect none","Space is simply too large to explore","Aliens exist but actively hide"],ans:1}},
+
+  {cat:"🔬 Science",name:"Time Dilation",
+   bodies:{
+     1:"Time does not flow at the same rate everywhere. Moving fast or being near heavy objects slows your clock compared to others. GPS satellites must correct for this effect daily.",
+     2:"Einstein showed time is not fixed — it flows differently depending on speed and gravity. A clock aboard a fast-moving spacecraft ticks more slowly than one on Earth. GPS satellites travel at such speed that without daily relativistic corrections, navigation errors would accumulate into kilometers.",
+     3:"Einstein's special and general theories of relativity revealed that time is not a universal backdrop flowing at a fixed rate — it is interwoven with space into a fabric that bends, stretches, and slows. Moving fast relative to another observer causes your time to dilate — fewer of your seconds pass compared to theirs. Being near a massive gravitational field has the same effect. These are not theoretical curiosities: GPS satellites orbit fast enough and far enough from Earth's gravity that their clocks run measurably faster. Without constant relativistic corrections, navigation errors would compound at roughly 11 kilometers per day. The implication is profound: time is relative, local, and personal — not the shared backdrop we intuitively assume."
+   },
+   quote:"An astronaut on a fast spacecraft ages slightly slower than people on Earth.",
+   quiz:{q:"How does GPS rely on time dilation knowledge?",opts:["Satellites reset clocks hourly","Relativistic corrections prevent compounding navigation errors","GPS signals travel at the speed of light","Einstein's equations locate satellites in orbit"],ans:1}},
+
+  {cat:"🔬 Science",name:"Entropy",
+   bodies:{
+     1:"Every closed system tends toward disorder over time. This is the Second Law of Thermodynamics. It's also why time has a direction — the past had lower entropy than the future.",
+     2:"Entropy is the measure of disorder in a system. The Second Law of Thermodynamics states that in any closed system, entropy can only increase or stay the same — never decrease spontaneously. Ice melts. Buildings decay. Memories fade. This tendency toward disorder is not just a physical law; it is the reason time has an arrow — why we remember the past but not the future.",
+     3:"The concept of entropy is one of the most consequential in all of physics. In thermodynamics, entropy measures the number of possible microscopic arrangements that correspond to a given macroscopic state — a broken glass has vastly more possible arrangements than an intact one. The Second Law states this quantity only increases in closed systems. But entropy's implications extend far beyond heat engines. It explains why we cannot unscramble eggs, why information degrades, why stars eventually burn out. Most profoundly, it provides the only physical basis for the arrow of time: the past is distinguishable from the future precisely because the past had lower entropy. The universe began in an extraordinarily improbable low-entropy state — and has been unwinding ever since."
+   },
+   quote:"Why does time only move forward? Because entropy always increases.",
+   quiz:{q:"What does entropy have to do with the direction of time?",opts:["Nothing — time is independent of thermodynamics","The low entropy of the past gives time its arrow","Entropy runs backward, creating the past","High entropy causes time to speed up"],ans:1}},
+
+  {cat:"🔬 Science",name:"Quantum Superposition",
+   bodies:{
+     1:"At the quantum level, particles don't have definite states until observed. An electron exists in all possible states simultaneously — until you look, and it collapses into one.",
+     2:"Quantum superposition means a particle can exist in multiple states at once — spinning up and down simultaneously, being in two locations, being both alive and dead (as in Schrödinger's thought experiment). The act of measurement forces the system to 'choose' one state. Before measurement, the particle is described by a wave function representing all possibilities. Observation collapses this into one reality.",
+     3:"One of the most counterintuitive discoveries in the history of science is that quantum particles do not possess definite properties until those properties are measured. An electron doesn't have a definite spin — it exists in a superposition of spin-up and spin-down simultaneously. The wave function, a mathematical object describing these probabilities, evolves according to the Schrödinger equation until measurement causes it to collapse into a single outcome. This is not a limitation of our instruments — it is a fundamental feature of reality. The double-slit experiment demonstrates this starkly: particles create an interference pattern (suggesting wave-like superposition) when unobserved, but behave as particles when observed. The philosophical implications remain deeply contested: does observation require consciousness? Does every measurement split the universe?"
+   },
+   quote:"The act of looking changes the thing being looked at.",
+   quiz:{q:"What does 'wave function collapse' mean?",opts:["A particle loses energy over time","Observation forces superposition into a single definite state","A quantum computer fails","Waves turn into particles at high temperatures"],ans:1}},
+
+  {cat:"🔬 Science",name:"Chaos Theory",
+   bodies:{
+     1:"Tiny differences in starting conditions can produce wildly different outcomes in some systems. The system is deterministic — but unpredictable beyond a short horizon. This is chaos.",
+     2:"Chaos theory studies systems that are fully deterministic — meaning no randomness — yet profoundly unpredictable. A tiny change in initial conditions compounds exponentially over time. The famous 'butterfly effect' captures this: a butterfly flapping its wings in Brazil might (in principle) set off a tornado in Texas weeks later. Weather is the canonical chaotic system.",
+     3:"In 1961, meteorologist Edward Lorenz discovered that rounding a number in a weather simulation from 0.506127 to 0.506 produced a completely different forecast. This tiny perturbation — smaller than any real-world measurement error — led to diverging weather patterns within days. This launched chaos theory: the study of deterministic systems so sensitive to initial conditions that long-term prediction becomes impossible in practice. Chaos does not mean randomness — the system follows precise equations. It means that infinitesimal differences in starting state compound exponentially. The Lorenz attractor — a butterfly-shaped mathematical object — visualizes this: trajectories that start nearly identically diverge completely. Chaotic systems appear in population dynamics, the stock market, fluid turbulence, and the rhythm of the human heart."
+   },
+   quote:"Deterministic does not mean predictable.",
+   quiz:{q:"What does chaos theory claim about deterministic systems?",opts:["They are always predictable given enough computing power","They can be deterministic yet practically unpredictable","Chaos is caused by hidden randomness","Deterministic systems never exhibit butterfly effects"],ans:1}},
+
+  {cat:"🧠 Psychology",name:"Cognitive Dissonance",
+   bodies:{
+     1:"When our actions conflict with our beliefs, the discomfort is so acute we change the belief — not the behavior. This is cognitive dissonance: the rationalizing mind at work.",
+     2:"Cognitive dissonance is the mental tension that arises when we hold two conflicting beliefs or when our behavior contradicts our values. Rather than changing the behavior — which is difficult — the mind resolves the tension by updating the belief. Smokers convince themselves stress kills faster than cigarettes. People who make poor investments decide they weren't important anyway.",
+     3:"In 1957, Leon Festinger published A Theory of Cognitive Dissonance, documenting one of psychology's most replicated findings: when people act against their stated beliefs, they experience psychological discomfort proportional to the importance of the belief — and resolve it by changing the belief, not the behavior. Festinger infiltrated a doomsday cult that predicted the world would end on December 21, 1954. When the date passed uneventfully, rather than abandoning their belief, members doubled down — concluding that their devotion had saved the world. This pattern appears everywhere: people who commit to a bad decision come to value it more; those who suffer for a group become more loyal; those who harm others come to believe the victim deserved it. Cognitive dissonance is not a flaw in human reasoning — it is a feature that protects self-image at the cost of accuracy."
+   },
+   quote:"We don't change our actions to match our beliefs — we change our beliefs to match our actions.",
+   quiz:{q:"How does the mind typically resolve cognitive dissonance?",opts:["By changing behavior to match beliefs","By updating beliefs to justify behavior","By ignoring the contradiction","By seeking outside advice"],ans:1}},
+
+  {cat:"🧠 Psychology",name:"Attachment Styles",
+   bodies:{
+     1:"Early bonds with caregivers create templates for all adult relationships. Secure, anxious, avoidant, and disorganized styles shape how we connect, fight, and love throughout life.",
+     2:"John Bowlby's attachment theory holds that the emotional bonds formed with caregivers in the first years of life create 'internal working models' — mental templates for all future relationships. Mary Ainsworth's Strange Situation experiments identified three main styles: secure (comfortable with intimacy and independence), anxious (preoccupied with abandonment), and avoidant (dismissive of closeness). A fourth style — disorganized — was later identified, often linked to early trauma.",
+     3:"Attachment theory, developed by John Bowlby and later empirically elaborated by Mary Ainsworth, holds that early caregiver-child bonds are not merely emotionally significant but neurologically formative. The 'Strange Situation' paradigm — observing toddlers' reactions to brief separations from caregivers — revealed consistent patterns that have been replicated across cultures. Secure attachment, formed through consistent, sensitive caregiving, produces adults who are comfortable with emotional intimacy and independent. Anxious attachment — formed when care was inconsistent — produces hyperactivation of the attachment system: preoccupation with abandonment, difficulty self-soothing, and intense relationship conflicts. Avoidant attachment — formed when care was emotionally unavailable — produces deactivation: compulsive self-reliance and discomfort with closeness. Research by Philip Shaver and Cindy Hazan in the 1980s demonstrated these same four-quadrant patterns in adult romantic relationships, confirming Bowlby's prediction that early bonds create templates replayed throughout life."
+   },
+   quote:"Attachment wounds don't disappear — they find new people to replay with.",
+   quiz:{q:"What did Ainsworth's 'Strange Situation' experiments test?",opts:["IQ differences between infants","Toddlers' responses to caregiver separation, revealing attachment styles","The effects of maternal stress on child development","Language acquisition in early childhood"],ans:1}},
+
+  {cat:"🧠 Psychology",name:"Scarcity Mindset",
+   bodies:{
+     1:"When people perceive key resources as insufficient, the mind tunnels — focusing so intensely on the scarcity that everything else suffers. Research shows this impairs cognition like losing a night of sleep.",
+     2:"Sendhil Mullainathan and Eldar Shafir's research showed that scarcity — of money, time, or attention — captures cognitive bandwidth and creates 'tunneling': intense focus on the immediate scarcity at the expense of long-term thinking. The cognitive impact was equivalent to 13 IQ points. This explains why poor financial decisions are not caused by lack of intelligence, but by the cognitive tax of poverty itself.",
+     3:"In their landmark 2013 book Scarcity, economists Mullainathan and Shafir synthesized field experiments, lab studies, and surveys to argue that scarcity — regardless of what is scarce — hijacks cognition in predictable ways. The mind narrows its focus onto the scarce resource with impressive efficiency: people under financial scarcity become sharper at financial trade-offs. But this tunneling comes at a severe cost. Bandwidth — the cognitive resource underlying self-control, long-term planning, and fluid intelligence — is depleted. Studies found that reminding low-income shoppers of a large financial shock reduced IQ-equivalent performance by 13 points and impaired inhibitory control equivalent to a night of sleep deprivation. The same effects appeared with time scarcity in busy professionals. Critically, the same individuals performed normally when not primed on scarcity — demonstrating that the cognitive impairment is caused by the condition, not the person."
+   },
+   quote:"Poverty is not just a financial condition — it is a cognitive one.",
+   quiz:{q:"What is 'cognitive tunneling' caused by scarcity?",opts:["Seeing problems more clearly under pressure","Focusing so intensely on scarcity that other thinking suffers","Becoming more creative when resources are limited","Ignoring problems outside the immediate crisis"],ans:1}},
+
+  {cat:"🧠 Psychology",name:"Social Conformity",
+   bodies:{
+     1:"In Asch's experiments, 75% of people gave obviously wrong answers when surrounded by confederates who disagreed. Social pressure can override the direct evidence of your own senses.",
+     2:"Solomon Asch's 1951 conformity experiments showed that when surrounded by confederates giving a clearly wrong answer about line lengths, 75% of participants conformed at least once — denying what their eyes plainly showed. Asch found conformity increased with group size up to about four, then plateaued. Having even one ally in the group dramatically reduced conformity.",
+     3:"In the early 1950s, Solomon Asch conducted a deceptively simple experiment. Participants judged which of three lines matched a reference line — a task with obvious answers. Alone, accuracy was near perfect. But placed among confederates who unanimously gave the wrong answer, 75% of real participants conformed at least once, and 37% conformed on average across trials. Post-experiment interviews were revealing: some participants genuinely began to doubt their perception; others privately disagreed but conformed to avoid standing out; a few convinced themselves they must have been wrong. Subsequent studies by Moscovici showed that consistent minorities could shift majority views — suggesting conformity pressure flows both ways. Asch's work established that social reality and physical reality compete in the mind, and that the social often wins — with significant implications for groupthink, false confessions, and eyewitness testimony."
+   },
+   quote:"Conformity pressure can override what you see with your own eyes.",
+   quiz:{q:"What reduced conformity rates in Asch's experiments?",opts:["Being told the confederates were wrong","Having just one other dissenting voice in the group","Being tested alone after the group session","Greater intelligence of the participant"],ans:1}},
+
+  {cat:"🧠 Psychology",name:"Identity Protection",
+   bodies:{
+     1:"When facts threaten our core identity, the mind works harder to reject them. Counterintuitively, more intelligent people are better at building convincing rationalizations.",
+     2:"Dan Kahan's cultural cognition research found that when information threatens a person's core identity — political, moral, or professional — the mind shifts from seeking truth to protecting self-image. More intelligent individuals are better at generating sophisticated justifications for their existing beliefs. In political domains, higher numeracy actually predicted stronger motivated reasoning, not better accuracy.",
+     3:"Dan Kahan at Yale Law School has spent two decades mapping what he calls 'identity-protective cognition.' His most disturbing finding: on politically charged empirical questions (climate science, gun control effectiveness, nuclear waste risks), people with higher numeracy and verbal reasoning skills do not converge on correct answers — they polarize further, each side using their analytical ability to build more sophisticated defenses of their prior position. This is not stupidity. It is a rational strategy: for most people, the social cost of adopting an identity-threatening belief (losing community, status, or self-conception) vastly outweighs the epistemic benefit of being correct about a topic that affects them minimally. The implication is profound: education and intelligence alone do not inoculate against tribal reasoning. What matters is whether the information is perceived as identity-threatening — and that is a social fact, not a cognitive one."
+   },
+   quote:"Intelligence can be weaponized against truth when identity is at stake.",
+   quiz:{q:"Why might higher intelligence worsen motivated reasoning?",opts:["Intelligent people care more about being right","Smarter people build more convincing rationalizations for existing beliefs","High IQ correlates with stronger political views","Intelligence reduces emotional regulation"],ans:1}},
+
+  {cat:"🧬 Neuro & Medicine",name:"Neuroplasticity",
+   bodies:{
+     1:"The brain physically rewires itself in response to experience at any age. Repeated thoughts, skills, and habits literally reshape neural architecture. You are never stuck with the brain you have.",
+     2:"For most of history, neuroscience held that the adult brain was structurally fixed. We now know the opposite: the brain continuously rewires itself through experience. London taxi drivers who memorize the city's layout show measurable growth in the hippocampus. Musicians have larger motor cortex representations of their instrument hand. Even short periods of learning produce measurable structural change.",
+     3:"The discovery of adult neuroplasticity fundamentally overturned the dominant 20th-century view that the brain is 'hardwired' by early childhood. Santiago Ramón y Cajal hypothesized in 1894 that learning might strengthen synaptic connections — but this was not confirmed until the work of Donald Hebb (1949) and later Michael Merzenich's cortical mapping studies in the 1980s. Merzenich showed that when a monkey's finger was amputated, the cortical area previously representing that finger was colonized by adjacent fingers within weeks — demonstrating massive structural reorganization in adulthood. Subsequent research showed that experience-dependent plasticity operates through several mechanisms: LTP (long-term potentiation) strengthens frequently used synaptic connections; dendritic spine growth adds new connection points; and adult neurogenesis in the hippocampus continuously adds new neurons. The practical implication: with deliberate practice, the brain can be sculpted at any age — though plasticity decreases with age and the critical windows of early development remain uniquely powerful."
+   },
+   quote:"Every thought you repeat is a vote for the neural pattern you want to become.",
+   quiz:{q:"What did Merzenich's cortical mapping studies show?",opts:["Brain structure is fixed after age 25","Adult brains reorganize dramatically after sensory changes or skill learning","Neuroplasticity only occurs during sleep","Older brains are equally plastic as younger ones"],ans:1}},
+
+  {cat:"🧬 Neuro & Medicine",name:"Dopamine Systems",
+   bodies:{
+     1:"Dopamine doesn't create pleasure — it creates anticipation. It drives seeking, not satisfaction. Modern media, social platforms, and slot machines all exploit this distinction.",
+     2:"The common belief that dopamine is the brain's 'pleasure chemical' is wrong. Dopamine is the anticipation chemical. It fires in response to cues that predict reward — not the reward itself. This is why wanting feels more intense than having. The scroll, the notification, the next episode are dopamine-rich; the actual content often disappoints.",
+     3:"The identification of dopamine as the brain's reward signal is one of the most influential and most misunderstood discoveries in neuroscience. Wolfram Schultz's recording of dopamine neurons in primates revealed a precise finding: dopamine neurons fire in response to unexpected rewards, then transfer their firing to cues that predict those rewards. When the predicted reward arrives, dopamine neurons don't fire — it was expected. When the reward fails to arrive, dopamine activity drops below baseline — a 'reward prediction error.' This circuitry evolved to drive approach behavior toward resources. But it creates a system that is perpetually dissatisfied: once a reward is reliably predicted, it no longer generates the dopamine burst that made it compelling. This is the neurological basis of habituation, addiction, and the restless seeking that characterizes modern consumption. Andrew Huberman and others have noted that dopamine is fundamentally about motivation and movement toward goals, not about pleasure per se — which is mediated by opioid and endocannabinoid systems."
+   },
+   quote:"You are addicted to wanting, not to having.",
+   quiz:{q:"What is the 'reward prediction error' in dopamine research?",opts:["The gap between expected and actual reward that drives dopamine activity","An error in early dopamine research later corrected","The feeling of disappointment after receiving a reward","A malfunction in the dopaminergic system"],ans:0}},
+
+  {cat:"🧬 Neuro & Medicine",name:"Sleep Architecture",
+   bodies:{
+     1:"Sleep is not uniform. It cycles through stages every 90 minutes. Cutting sleep short doesn't cost you early sleep — it eliminates the final REM cycles, which are the most cognitively critical.",
+     2:"Sleep cycles through light sleep, deep slow-wave sleep, and REM sleep in roughly 90-minute stages. In the first half of the night, deep slow-wave sleep dominates — repairing the body and consolidating factual memory. In the second half, REM sleep dominates — processing emotion, clearing metabolic waste from the brain, and building creative connections. Sleeping 6 hours instead of 8 doesn't lose early sleep — it amputates the final REM cycles.",
+     3:"The architecture of sleep is more structured and purposeful than commonly understood. A full night contains 4–6 sleep cycles, each lasting approximately 90 minutes and containing progressively more REM as the night progresses. Stage N3 (slow-wave sleep) is the deepest stage, characterized by large-amplitude delta waves and the release of growth hormone — it is the primary site of cellular repair, immune consolidation, and hippocampal-to-cortical memory transfer. REM (rapid eye movement) sleep is characterized by near-paralyzed musculature, intense brain activity resembling wakefulness, and vivid dreaming. Matthew Walker's research at Berkeley showed that REM sleep mediates emotional processing (the 'overnight therapy' hypothesis), while Maiken Nedergaard's discovery of the glymphatic system revealed that during sleep — particularly deep NREM — cerebrospinal fluid flushes toxic metabolic waste including amyloid-beta (implicated in Alzheimer's) from the brain. Chronic sleep restriction selectively amputates these late-night REM cycles, compromising exactly the cognitive functions that feel most human."
+   },
+   quote:"Sleeping 6 hours loses not 2 hours — it loses your most cognitively vital sleep.",
+   quiz:{q:"What makes cutting sleep from 8 to 6 hours especially damaging?",opts:["The first sleep cycle is the most important","It eliminates the final REM cycles, which are cognitively the most critical","The body compensates by deepening early sleep","6 hours provides the same slow-wave sleep as 8 hours"],ans:1}},
+
+  {cat:"🎨 Culture",name:"Honour vs Guilt Societies",
+   bodies:{
+     1:"In honour cultures, behaviour is regulated by external reputation. In guilt cultures, by internal moral judgment. These aren't just different values — they produce entirely different social structures.",
+     2:"Anthropologist Ruth Benedict distinguished 'shame cultures' (where social standing drives behaviour) from 'guilt cultures' (where internalized moral standards do). In honour cultures — prevalent across the Middle East, Mediterranean, and parts of Asia — a person's worth is tied to public standing. Transgression demands visible restoration. In guilt cultures — more dominant in Northern Europe and the Anglophone world — wrongdoing is a private matter of conscience.",
+     3:"The distinction between honour and guilt as social regulators traces to Ruth Benedict's 1946 work The Chrysanthemum and the Sword, and was later refined by anthropologists Peristiany and Pitt-Rivers. In honour cultures, the primary locus of moral regulation is external: your worth is constituted by others' perception of you, and wrongdoing matters insofar as it damages that perception. Restoring honour may require public acts — apologies, revenge, demonstrations of courage. Violence in response to insult is not irrational — it is reputational management. In guilt cultures, the regulatory system is internalized: you are shamed by private conscience regardless of whether anyone else knows. This difference has profound institutional consequences. Honour cultures tend toward stronger in-group loyalty, more corruption toward out-groups, and weaker formal legal systems (because reputation-based social enforcement substitutes for law). Guilt cultures tend toward stronger universal rules, weaker in-group loyalty, and more functional formal institutions."
+   },
+   quote:"In an honour culture, reputation is survival. In a guilt culture, conscience is.",
+   quiz:{q:"What distinguishes honour cultures from guilt cultures primarily?",opts:["Honour cultures are more violent","Behaviour in honour cultures is regulated by external reputation; guilt cultures by internal conscience","Guilt cultures are found only in Western countries","Honour cultures have stronger legal systems"],ans:1}},
+
+  {cat:"🎨 Culture",name:"Cultural Capital",
+   bodies:{
+     1:"Pierre Bourdieu observed that class is not only about money. It is about possessing the cultural knowledge, tastes, and credentials that signal membership in an educated class — invisible currency.",
+     2:"Bourdieu's concept of cultural capital describes the non-financial social assets that confer advantage. These include familiarity with 'legitimate' culture (classical music, literary fiction, fine art), the right credentials, and the right habits of speech and body. Cultural capital is transmissible across generations — not through inheritance, but through upbringing — making class partly self-reproducing through education.",
+     3:"In his 1986 essay 'The Forms of Capital,' Pierre Bourdieu systematically analyzed how social advantage is reproduced across generations without requiring direct financial transfer. Cultural capital exists in three forms: embodied (durable dispositions — habits of thought, tastes, postures, and modes of speech acquired in childhood); objectified (cultural goods — books, instruments, art); and institutionalized (academic credentials). The crucial insight is that embodied cultural capital — knowing how to behave at a formal dinner, recognizing a Chagall, speaking with received pronunciation, navigating bureaucratic institutions — confers social advantages in job markets, social networks, and educational settings that are invisible and appear 'natural.' Because this capital is transmitted through family upbringing rather than school, elite families reproduce advantage not through direct financial inheritance but through the cultural environment they create. This makes class inequality simultaneously more durable and more deniable — it looks like merit."
+   },
+   quote:"Cultural capital is the invisible currency of class.",
+   quiz:{q:"What are the three forms of cultural capital Bourdieu identified?",opts:["Economic, social, and political capital","Embodied dispositions, cultural objects, and academic credentials","Language, taste, and education","Family, school, and peer group"],ans:1}},
+
+  {cat:"🎨 Culture",name:"Soft Power",
+   bodies:{
+     1:"Joseph Nye coined 'soft power' — influence achieved through cultural attractiveness rather than force or money. American films, music, and universities have extended US influence far beyond what military power alone could.",
+     2:"Joseph Nye's 1990 concept of soft power distinguishes influence through coercion (hard power — military and economic) from influence through attraction. A country exercises soft power when others want what it has — when its values, culture, and institutions are admired and emulated. The United States' global influence after WWII was built as much on Hollywood and universities as on military bases.",
+     3:"Joseph Nye introduced soft power in Bound to Lead (1990) to capture a form of influence that conventional IR theory systematically underestimated: the power of attraction. Hard power — military force and economic incentives or coercion — compels; soft power co-opts. A country's soft power derives from three sources: its culture (when it is appealing to others), its political values (when it lives up to them), and its foreign policies (when they are seen as legitimate). The United States provides the most studied example: during the Cold War, American jazz, Hollywood, Levis, and Coca-Cola penetrated the Iron Curtain far more effectively than propaganda — creating aspirational identification with American values. The concept has since been extended to corporate brands, cities, and non-state actors. China's Belt and Road Initiative is partly a soft power strategy — infrastructure investment as geopolitical attraction. The concept has limits: soft power is slow, diffuse, and difficult to deploy deliberately — but when it works, it is remarkably durable."
+   },
+   quote:"Soft power wins people over. Hard power only holds them down.",
+   quiz:{q:"What are Nye's three sources of soft power?",opts:["Military, economic, and diplomatic","Culture, political values, and foreign policy legitimacy","Media, education, and NGOs","Trade, aid, and alliances"],ans:1}},
+
+  {cat:"💰 Money & Markets",name:"Compound Interest",
+   bodies:{
+     1:"Money growing at 10% annually doesn't double in 10 years — it doubles in 7.2. Returns in the final decade dwarf all earlier decades combined. Time is the variable that cannot be borrowed.",
+     2:"Compound interest means earning returns on previous returns. At 10% annually, money doubles in 7.2 years (the Rule of 72). The counterintuitive power: in the final decade of a 40-year investment, you earn roughly as much as in all the previous decades combined. This makes starting early disproportionately more valuable than investing more later.",
+     3:"The mathematics of compound interest produces results that systematically violate human intuition, which evolved to process linear change. The core formula — A = P(1 + r)^n — contains an exponential term that becomes overwhelming at long time horizons. At 10% annual returns, $1 becomes $1.10 after year one. Unremarkable. But by year 30 it is $17.45. By year 40 it is $45.26. The entire gain from years 31 to 40 exceeds the gain from years 1 to 30. Warren Buffett earned approximately 97% of his total wealth after his 65th birthday — not because his returns improved in old age, but because of the exponential nature of compounding over decades. The implications for financial behavior are significant: investing $1 at age 20 is roughly equivalent to investing $2 at age 27, $4 at age 34, $8 at age 41. The cost of delay is not linear — it is exponential."
+   },
+   quote:"The first decade of compounding is the seed. The last decade is the harvest.",
+   quiz:{q:"What does the 'Rule of 72' tell you?",opts:["The number of months to break even on an investment","Divide 72 by the annual interest rate to find years to double your money","The minimum return needed to beat inflation","The percentage of returns earned in the final decade"],ans:1}},
+
+  {cat:"💰 Money & Markets",name:"Behavioural Economics",
+   bodies:{
+     1:"Humans systematically deviate from rational economic behavior. We feel losses more intensely than equivalent gains. We value things we own more than identical things we don't. Framing changes decisions.",
+     2:"Kahneman and Tversky's prospect theory showed that people are not rational economic actors. Loss aversion means losing £100 feels roughly twice as bad as gaining £100 feels good. The endowment effect means we overvalue what we already own. Framing effects mean the same choice presented as '90% survival rate' vs '10% mortality rate' produces different decisions.",
+     3:"Daniel Kahneman and Amos Tversky's three decades of collaboration produced the most comprehensive challenge to the rational actor model in economics. Their 1979 Prospect Theory replaced the expected utility framework with a psychological value function characterized by three key features: reference dependence (value is defined relative to a reference point, not absolute wealth); loss aversion (the curve is steeper for losses than gains — typically 2:1 in empirical studies); and diminishing sensitivity (the marginal impact of gains and losses decreases with distance from the reference point, producing risk aversion for gains and risk-seeking for losses). Their work on cognitive biases — anchoring, availability, representativeness — demonstrated systematic, predictable departures from rationality across populations and cultures. Richard Thaler extended this into choice architecture and nudge theory: if irrational defaults are predictable, policy can harness them. Kahneman received the Nobel Prize in Economics in 2002, the first psychologist to do so."
+   },
+   quote:"Losing £100 feels roughly twice as bad as gaining £100 feels good.",
+   quiz:{q:"What is 'loss aversion' in behavioral economics?",opts:["Complete avoidance of financial risk","The psychological pain of losing is roughly twice as intense as the equivalent gain","People always prefer safe options","Loss makes people irrational in all subsequent decisions"],ans:1}},
+
+  {cat:"💰 Money & Markets",name:"Network Effects",
+   bodies:{
+     1:"A product becomes more valuable as more people use it. The phone was useless with one owner. Facebook and WhatsApp derive their dominance from this dynamic — making displacement nearly impossible.",
+     2:"Network effects occur when a product's value to each user increases as more users join. A telephone network with 2 users has 1 possible connection. With 10 users it has 45. With 1 million it has 499 billion. This creates winner-take-all dynamics: the largest network is exponentially more valuable than the second-largest, making incumbents nearly impossible to displace once critical mass is reached.",
+     3:"The concept of network effects was first formalized by Robert Metcalfe, who proposed that the value of a telecommunications network is proportional to the square of the number of connected users (Metcalfe's Law). The economic consequences are far-reaching. Where traditional industries exhibit diminishing returns to scale, network-effects businesses exhibit increasing returns: each additional user adds more value to the network than the previous user. This creates a feedback loop — more users → more value → more users — that produces dominant incumbents extraordinarily resistant to competition. Facebook's 3 billion users are not valuable because Facebook has superior technology; competitors can replicate the technology. They are valuable because the social graph — the accumulated record of relationships — is irreplaceable. This dynamic underpins the economics of most platform businesses: Uber, Airbnb, LinkedIn, Visa, and the SWIFT banking system all derive competitive moats primarily from network effects rather than proprietary technology."
+   },
+   quote:"The more people use it, the more indispensable it becomes.",
+   quiz:{q:"What does 'Metcalfe's Law' state about network value?",opts:["Network value grows linearly with the number of users","Network value scales with the square of connected users","Networks become less useful as they grow","Value is proportional to bandwidth, not user count"],ans:1}},
+
+  {cat:"💰 Money & Markets",name:"Opportunity Cost",
+   bodies:{
+     1:"Every choice eliminates all alternatives. The real cost of any decision is not what you paid — it is the value of the best option you gave up. Time is the only resource with no recovery.",
+     2:"Opportunity cost is the value of the next-best alternative foregone when making a decision. Economists consider this the true cost of any choice. The cost of sleeping in is not just the morning — it is everything that morning could have been. The cost of attending university is not just tuition — it is four years of earnings foregone. Most people systematically ignore opportunity costs.",
+     3:"The concept of opportunity cost is one of economics' most powerful and most routinely violated principles in everyday decision-making. Formally defined as the value of the highest-valued alternative foregone when making a choice, it reframes every decision as a trade-off rather than a transaction. When an economist asks 'what does it cost to attend this concert?', she includes not just the ticket price but also the opportunity cost of the time (what else could you be doing?), the money (what else could you buy?), and the mental attention (what else could you be thinking about?). Research by Frederick and colleagues showed that even highly educated people fail to spontaneously include opportunity costs in decisions. The sunk cost fallacy — continuing a losing investment because of past spending — is partly a failure to focus on opportunity costs (what could this money and time do now, regardless of what was spent before?). In capital allocation, time is the most consequential opportunity cost because it is irreplaceable and because compound returns make time asymmetrically valuable."
+   },
+   quote:"The price of a choice is not what you paid — it is what you forfeited.",
+   quiz:{q:"Why does time have a particularly high opportunity cost?",opts:["Time is money in all economic models","Time is irreplaceable and compound returns make early time disproportionately valuable","Opportunity cost only applies to financial decisions","Time is the only resource that cannot be leveraged"],ans:1}},
+];
+
+// Dedup
+const seen=new Set(), UTOPICS=TOPICS.filter(t=>{const k=t.cat+t.name;if(seen.has(k))return false;seen.add(k);return true;});
+const CATS=[...new Set(UTOPICS.map(t=>t.cat))];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let cptReactionTimes=[], cptFalseAlarms=0, cptMisses=0;
+let cptRunning=false, cptInterval=null, cptTimerInterval=null;
+let cptCurrentLetter='', cptTimeLeft=60, cptLastLetterTime=0;
+let cptLetterVisible=false;
+
+let sessionLen=0, selCats=new Set(CATS);
+let sessionTopics=[], curIdx=0;
+let cardStart=0, cardReadTime=0, readInterval=null;
+let tabLost=false, quizCorrect=false;
+let topicResults=[];
+
+// ═══════════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════════
+const ST={
+  get:(k)=>{try{const r=localStorage.getItem('folio_'+k);return r?JSON.parse(r):null}catch{return null}},
+  set:(k,v)=>{try{localStorage.setItem('folio_'+k,JSON.stringify(v))}catch{}},
+};
+
+function getBaseline(){return ST.get('baseline')||null}
+function getHistory(){return ST.get('history')||[]}
+function saveSession(s){
+  const h=getHistory();
+  h.push({...s,date:Date.now()});
+  ST.set('history',h.slice(-100));
+}
+
+// ═══════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════
+function loadHomeStats(){
+  const bl=getBaseline(), hist=getHistory();
+  document.getElementById('hBaseline').textContent=bl?bl.avgRT+'ms':'—';
+
+  // Compute avg span from recent sessions
+  const recent=hist.slice(-5);
+  if(recent.length>0){
+    const avgSpan=Math.round(recent.reduce((a,b)=>a+(b.avgSpan||0),0)/recent.length);
+    document.getElementById('hSpan').textContent=avgSpan>0?avgSpan+'s':'—';
+  } else document.getElementById('hSpan').textContent='—';
+
+  document.getElementById('hSessions').textContent=hist.length||'—';
+
+  if(hist.length>=3){
+    const early=hist.slice(0,Math.ceil(hist.length/2));
+    const late=hist.slice(Math.floor(hist.length/2));
+    const ea=early.reduce((a,b)=>a+(b.focusScore||0),0)/early.length;
+    const la=late.reduce((a,b)=>a+(b.focusScore||0),0)/late.length;
+    const diff=Math.round(la-ea);
+    document.getElementById('hImprovement').textContent=diff>=0?'+'+diff+'%':diff+'%';
+    document.getElementById('hImprovement').style.color=diff>=0?'var(--green)':'var(--red)';
+  } else document.getElementById('hImprovement').textContent='—';
+
+  // Actions
+  const act=document.getElementById('homeActions');
+  if(!bl){
+    act.innerHTML='<button class="btn btn-primary" onclick="showScreen(\'sCPT\');prepareCPT()">Calibrate first →</button><span class="start-note" style="margin-left:12px">Takes 60 seconds</span>';
+  } else {
+    act.innerHTML='<button class="btn btn-primary" onclick="goConfig()">Start a session →</button><button class="btn btn-ghost" style="margin-left:10px" onclick="showScreen(\'sCPT\');prepareCPT()">Re-calibrate</button>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// CPT
+// ═══════════════════════════════════════════════════════
+const CPT_LETTERS='ABCDEFGHIJKLMNPQRSTUVWYZ'; // no X in pool
+const CPT_DURATION=60;
+const CPT_SOA_MIN=1000, CPT_SOA_MAX=3000;
+const CPT_TARGET_RATE=0.22; // 22% of trials are X
+
+function prepareCPT(){
+  cptReactionTimes=[]; cptFalseAlarms=0; cptMisses=0;
+  cptRunning=false; cptTimeLeft=CPT_DURATION;
+  document.getElementById('cptLetter').style.opacity='0';
+  document.getElementById('cptLetter').textContent='—';
+  document.getElementById('cptProgFill').style.width='0%';
+  document.getElementById('cptHint').textContent='Press Start when ready';
+  document.getElementById('cptLive').textContent='';
+  document.getElementById('cptStartBtn').style.display='inline-block';
+  document.getElementById('cptStartBtn').disabled=false;
+  clearInterval(cptInterval); clearInterval(cptTimerInterval);
+}
+
+function startCPT(){
+  document.getElementById('cptStartBtn').style.display='none';
+  document.getElementById('cptHint').textContent='Watch for  X  — tap only for X';
+  cptReactionTimes=[]; cptFalseAlarms=0; cptMisses=0;
+  cptTimeLeft=CPT_DURATION;
+  cptRunning=true;
+  cptLastLetterTime=Date.now();
+  scheduleNextLetter();
+  cptTimerInterval=setInterval(()=>{
+    cptTimeLeft--;
+    const pct=(CPT_DURATION-cptTimeLeft)/CPT_DURATION*100;
+    document.getElementById('cptProgFill').style.width=pct+'%';
+    document.getElementById('cptHint').textContent=`${cptTimeLeft}s remaining`;
+    if(cptTimeLeft<=0){
+      clearInterval(cptTimerInterval);
+      clearTimeout(cptNextTimeout);
+      cptRunning=false;
+      // Penalize missing last letter if it was X and not responded to
+      finishCPT();
+    }
+  },1000);
+}
+
+let cptNextTimeout=null;
+function scheduleNextLetter(){
+  if(!cptRunning)return;
+  const soa=CPT_SOA_MIN+Math.random()*(CPT_SOA_MAX-CPT_SOA_MIN);
+  cptNextTimeout=setTimeout(showCPTLetter, soa);
+}
+
+function showCPTLetter(){
+  if(!cptRunning)return;
+  // Check if previous target was missed
+  if(cptLetterVisible && cptCurrentLetter==='X') cptMisses++;
+  const isTarget=Math.random()<CPT_TARGET_RATE;
+  cptCurrentLetter=isTarget?'X':CPT_LETTERS[Math.floor(Math.random()*CPT_LETTERS.length)];
+  const el=document.getElementById('cptLetter');
+  el.classList.add('flash');
+  setTimeout(()=>{
+    el.textContent=cptCurrentLetter;
+    el.style.color=isTarget?'var(--accent)':'var(--ink)';
+    el.classList.remove('flash');
+    cptLetterVisible=true;
+    cptLastLetterTime=Date.now();
+    // Hide after 500ms
+    setTimeout(()=>{
+      if(cptLetterVisible&&cptCurrentLetter!=='X') cptLetterVisible=false;
+      el.style.opacity='.15';
+      setTimeout(()=>{el.style.opacity='1'},100);
+    },500);
+    scheduleNextLetter();
+  },80);
+}
+
+function cptTap(){
+  if(!cptRunning)return;
+  const rt=Date.now()-cptLastLetterTime;
+  if(cptCurrentLetter==='X'&&cptLetterVisible){
+    cptReactionTimes.push(rt);
+    cptLetterVisible=false;
+    document.getElementById('cptLive').textContent=`Hit! RT: ${rt}ms`;
+  } else {
+    cptFalseAlarms++;
+    document.getElementById('cptLive').textContent='False alarm ✗';
+  }
+}
+
+function finishCPT(){
+  clearInterval(cptInterval);
+  document.getElementById('cptLetter').textContent='✓';
+  document.getElementById('cptLetter').style.color='var(--green)';
+  document.getElementById('cptHint').textContent='Complete!';
+
+  setTimeout(()=>showCPTResults(),600);
+}
+
+function showCPTResults(){
+  const rts=cptReactionTimes;
+  if(rts.length<3){
+    // Not enough hits — store a default and proceed
+    const bl={avgRT:500,rtSD:100,hits:rts.length,misses:cptMisses,fa:cptFalseAlarms,grade:'Uncalibrated'};
+    ST.set('baseline',bl);
+    showScreen('sCPTResult');
+    renderCPTResult(bl);
+    return;
+  }
+  const avgRT=Math.round(rts.reduce((a,b)=>a+b,0)/rts.length);
+  const variance=rts.reduce((a,b)=>a+Math.pow(b-avgRT,2),0)/rts.length;
+  const rtSD=Math.round(Math.sqrt(variance));
+  // Vigilance: compare first half RT vs second half
+  const h1=rts.slice(0,Math.floor(rts.length/2));
+  const h2=rts.slice(Math.floor(rts.length/2));
+  const avgH1=h1.length?h1.reduce((a,b)=>a+b,0)/h1.length:avgRT;
+  const avgH2=h2.length?h2.reduce((a,b)=>a+b,0)/h2.length:avgRT;
+  const vigilanceDecrement=Math.round(avgH2-avgH1);
+
+  let grade,desc;
+  if(avgRT<280){grade='Excellent';desc='Very fast, consistent reactions. Your sustained attention baseline is strong — you\'ll be starting at higher text complexity.';}
+  else if(avgRT<380){grade='Good';desc='Solid reaction time with reasonable consistency. A healthy attention baseline — you\'ll begin at moderate complexity.';}
+  else if(avgRT<500){grade='Average';desc='Average baseline reaction speed. Sessions will begin at gentler complexity and build progressively.';}
+  else{grade='Training Mode';desc='Slower baseline — common with fatigue or phone distractions. Sessions are calibrated to your current capacity and will build from there.';}
+
+  if(vigilanceDecrement>40) desc+=' Note: your reaction time slowed noticeably in the second half of the test — a vigilance decrement pattern. This will be tracked in sessions.';
+
+  const bl={avgRT,rtSD,hits:rts.length,misses:cptMisses,fa:cptFalseAlarms,grade,vigilanceDecrement};
+  ST.set('baseline',bl);
+  showScreen('sCPTResult');
+  renderCPTResult(bl);
+}
+
+function renderCPTResult(bl){
+  document.getElementById('crRT').textContent=bl.avgRT;
+  document.getElementById('crGrade').textContent=bl.grade;
+  document.getElementById('crDesc').textContent=bl.desc||'Calibration saved. Sessions will adapt to your measured baseline.';
+  document.getElementById('crChips').innerHTML=`
+    <div class="cal-chip"><span class="cal-chip-val">${bl.hits}</span><span class="cal-chip-lbl">Hits</span></div>
+    <div class="cal-chip"><span class="cal-chip-val">${bl.fa}</span><span class="cal-chip-lbl">False Alarms</span></div>
+    <div class="cal-chip"><span class="cal-chip-val">${bl.misses}</span><span class="cal-chip-lbl">Misses</span></div>
+    <div class="cal-chip"><span class="cal-chip-val">${bl.rtSD||'—'}</span><span class="cal-chip-lbl">RT Variability</span></div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════
+// COMPLEXITY LEVEL — determined by baseline + history
+// ═══════════════════════════════════════════════════════
+function computeComplexityLevel(){
+  const bl=getBaseline();
+  const hist=getHistory();
+  // Base on RT
+  let level=1;
+  if(bl){
+    if(bl.avgRT<380)level=2;
+    if(bl.avgRT<280)level=3;
+  }
+  // Progressive overload: if last 3 sessions scored >70%, bump up
+  if(hist.length>=3){
+    const last3=hist.slice(-3);
+    const avgScore=last3.reduce((a,b)=>a+(b.focusScore||0),0)/3;
+    if(avgScore>70&&level<3)level=Math.min(3,level+1);
+    if(avgScore<40&&level>1)level=Math.max(1,level-1);
+  }
+  return level;
+}
+
+function complexityLabel(l){
+  return l===1?['Foundational','Short, clear paragraphs. Building baseline focus.',33]:
+         l===2?['Intermediate','Longer paragraphs with richer context. Growing span.',66]:
+               ['Advanced','Full analytical depth. Sustained attention required.',100];
+}
+
+// ═══════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════
+function goConfig(){
+  buildConfig();
+  showScreen('sConfig');
+}
+
+function buildConfig(){
+  const cl=document.getElementById('cfgCatList');
+  cl.innerHTML='';
+  CATS.forEach(cat=>{
+    const n=UTOPICS.filter(t=>t.cat===cat).length;
+    const item=document.createElement('div');
+    item.className='cat-item sel';
+    item.dataset.cat=cat;
+    item.innerHTML=`<div class="cat-cb">✓</div><span class="cat-icon">${cat.split(' ')[0]}</span><span class="cat-name">${cat.split(' ').slice(1).join(' ')}</span><span class="cat-n">${n}</span>`;
+    item.onclick=()=>toggleCat(cat,item);
+    cl.appendChild(item);
+  });
+  updateCfgState();
+  const lv=computeComplexityLevel();
+  const [t,s,pct]=complexityLabel(lv);
+  document.getElementById('ciTitle').textContent='Level '+lv+' — '+t;
+  document.getElementById('ciSub').textContent=s;
+  document.getElementById('ciFill').style.width=pct+'%';
+}
+
+function toggleCat(cat,el){
+  if(selCats.has(cat)){selCats.delete(cat);el.classList.remove('sel');el.querySelector('.cat-cb').textContent='';}
+  else{selCats.add(cat);el.classList.add('sel');el.querySelector('.cat-cb').textContent='✓';}
+  updateCfgState();
+}
+
+function setLen(n,btn){
+  sessionLen=n;
+  document.querySelectorAll('.len-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateCfgState();
+}
+
+function updateCfgState(){
+  const pool=UTOPICS.filter(t=>selCats.has(t.cat));
+  const ok=sessionLen>0&&selCats.size>0&&pool.length>0;
+  document.getElementById('cfgStartBtn').disabled=!ok;
+  if(!ok){
+    document.getElementById('cfgNote').textContent=sessionLen===0?'Choose a session length':selCats.size===0?'Select a category':'No topics available';
+  } else {
+    const actual=sessionLen===0?pool.length:Math.min(sessionLen,pool.length);
+    document.getElementById('cfgNote').textContent=`${actual} topics · complexity level ${computeComplexityLevel()}`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// SESSION
+// ═══════════════════════════════════════════════════════
+let complexityLevel=1;
+
+function beginSession(){
+  complexityLevel=computeComplexityLevel();
+  let pool=UTOPICS.filter(t=>selCats.has(t.cat)).sort(()=>Math.random()-.5);
+  sessionTopics=sessionLen===0?pool:pool.slice(0,sessionLen);
+  curIdx=0; topicResults=[];
+  showScreen('sLearn');
+  loadCard(0);
+}
+
+function loadCard(idx){
+  if(idx>=sessionTopics.length){showResults();return;}
+  const t=sessionTopics[idx];
+  cardStart=Date.now(); cardReadTime=0; tabLost=false; quizCorrect=false;
+  clearInterval(readInterval);
+
+  // Nav
+  document.getElementById('navCount').textContent=`${idx+1} / ${sessionTopics.length}`;
+  document.getElementById('navCat').textContent=t.cat;
+  document.getElementById('progFill').style.width=(idx/sessionTopics.length*100)+'%';
+
+  // Update span display
+  const valid=topicResults.filter(r=>!r.skipped);
+  if(valid.length>0){
+    const avgSpan=Math.round(valid.reduce((a,b)=>a+(b.readTime||0),0)/valid.length);
+    document.getElementById('navSpan').textContent=avgSpan+'s';
+    document.getElementById('navSpan').style.color=spanColor(avgSpan);
+  } else document.getElementById('navSpan').textContent='—';
+
+  // Complexity badge
+  const badgeEl=document.getElementById('compBadge');
+  const labels=['','Foundational','Intermediate','Advanced'];
+  badgeEl.className='complexity-badge cb-'+complexityLevel;
+  badgeEl.innerHTML=`<span class="cb-dot"></span>${labels[complexityLevel]}`;
+
+  // Fill text
+  document.getElementById('rdCat').textContent=t.cat;
+  document.getElementById('rdTitle').textContent=t.name;
+  const bodyEl=document.getElementById('rdBody');
+  bodyEl.textContent=t.bodies[complexityLevel]||t.bodies[1];
+  bodyEl.className='card-body level-'+complexityLevel;
+  document.getElementById('rdQuote').textContent=t.quote;
+
+  // Optimal read window based on word count & complexity
+  const wc=(t.bodies[complexityLevel]||t.bodies[1]).split(' ').length;
+  const optMin=Math.max(15,Math.round(wc*0.25));
+  const optMax=Math.round(wc*1.0);
+  document.getElementById('rdOptHint').textContent=`Optimal: ${optMin}–${optMax}s`;
+  document.getElementById('rdOptHint').className='optimal-hint';
+
+  readInterval=setInterval(()=>{
+    cardReadTime=Math.floor((Date.now()-cardStart)/1000);
+    document.getElementById('rdTimer').textContent=cardReadTime+'s';
+    const hint=document.getElementById('rdOptHint');
+    if(cardReadTime>=optMin&&cardReadTime<=optMax){hint.classList.add('good');hint.classList.remove('fast');}
+    else if(cardReadTime<optMin){hint.classList.remove('good');hint.classList.add('fast');}
+    else{hint.classList.remove('good','fast');}
+  },1000);
+
+  // Vigilance decrement visual
+  buildVDStrip();
+  showPhase('phRead');
+}
+
+function buildVDStrip(){
+  const strip=document.getElementById('vdStrip');
+  strip.innerHTML='';
+  topicResults.filter(r=>!r.skipped).forEach(r=>{
+    const b=document.createElement('div');
+    b.className='vd-bar';
+    const h=Math.max(4,Math.round((r.score/100)*48));
+    b.style.height=h+'px';
+    b.style.background=scoreColor(r.score);
+    strip.appendChild(b);
+  });
+}
+
+function goQuiz(){
+  clearInterval(readInterval);
+  cardReadTime=Math.floor((Date.now()-cardStart)/1000);
+  const t=sessionTopics[curIdx];
+  document.getElementById('qzQ').textContent=t.quiz.q;
+  const optsEl=document.getElementById('qzOpts');
+  optsEl.innerHTML='';
+  const fb=document.getElementById('qzFb');
+  fb.style.display='none'; fb.className='quiz-fb';
+  document.getElementById('qzNext').style.display='none';
+  t.quiz.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=opt;
+    btn.onclick=()=>answerQuiz(i,t.quiz.ans);
+    optsEl.appendChild(btn);
+  });
+  showPhase('phQuiz');
+}
+
+function answerQuiz(chosen,correct){
+  quizCorrect=(chosen===correct);
+  document.querySelectorAll('.quiz-opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    if(i===chosen&&chosen!==correct)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('qzFb');
+  fb.className='quiz-fb '+(quizCorrect?'ok':'bad');
+  fb.textContent=quizCorrect?'✓ Correct.':'✗ The answer: '+sessionTopics[curIdx].quiz.opts[correct];
+  fb.style.display='block';
+  document.getElementById('qzNext').style.display='inline-block';
+}
+
+function goRate(){showPhase('phRate');}
+
+function skipCard(){
+  clearInterval(readInterval);
+  topicResults.push({topic:sessionTopics[curIdx].name,cat:sessionTopics[curIdx].cat,skipped:true,score:0,readTime:0});
+  curIdx++; loadCard(curIdx);
+}
+
+function submitRating(r){
+  const t=sessionTopics[curIdx];
+  const wc=(t.bodies[complexityLevel]||t.bodies[1]).split(' ').length;
+  const optMin=Math.max(15,Math.round(wc*0.25));
+  const optMax=Math.round(wc*1.0);
+
+  // Score: read-time quality (0-35) + quiz (0-40) + self-rating (0-25) + tab penalty
+  let score=0;
+  if(cardReadTime<5) score+=5;
+  else if(cardReadTime<optMin) score+=15+Math.round((cardReadTime/optMin)*15);
+  else if(cardReadTime<=optMax) score+=30+Math.round(((cardReadTime-optMin)/(optMax-optMin))*5);
+  else score+=35;
+  score+=quizCorrect?40:5;
+  score+=(r-1)*12; // 0,12,24
+  if(tabLost) score=Math.max(0,score-30);
+  score=Math.max(0,Math.min(100,Math.round(score)));
+
+  topicResults.push({
+    topic:t.name,cat:t.cat,skipped:false,
+    readTime:cardReadTime,quizCorrect,selfRating:r,
+    tabLost,score,optMin,optMax,level:complexityLevel
+  });
+  curIdx++; loadCard(curIdx);
+}
+
+function showPhase(id){
+  ['phRead','phQuiz','phRate'].forEach(p=>{
+    const el=document.getElementById(p);
+    el.style.display=p===id?'block':'none';
+    if(p===id){el.style.opacity='0';requestAnimationFrame(()=>{el.style.transition='opacity .3s';el.style.opacity='1'});}
+  });
+}
+
+// Tab detection
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&document.getElementById('sLearn').classList.contains('active')){
+    tabLost=true;
+    const bn=document.getElementById('tabNotice');
+    bn.classList.add('show');
+    setTimeout(()=>bn.classList.remove('show'),4000);
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════════
+function showResults(){
+  const valid=topicResults.filter(r=>!r.skipped);
+  const skipped=topicResults.filter(r=>r.skipped).length;
+  const quizAcc=valid.filter(r=>r.quizCorrect!==null);
+  const quizPct=quizAcc.length?Math.round(quizAcc.filter(r=>r.quizCorrect).length/quizAcc.length*100):0;
+  const focusScore=valid.length?Math.round(valid.reduce((a,b)=>a+b.score,0)/valid.length):0;
+  const avgSpan=valid.length?Math.round(valid.reduce((a,b)=>a+(b.readTime||0),0)/valid.length):0;
+
+  // Vigilance decrement: compare first half scores vs second half
+  let vdText='';
+  if(valid.length>=4){
+    const h1=valid.slice(0,Math.floor(valid.length/2));
+    const h2=valid.slice(Math.floor(valid.length/2));
+    const a1=h1.reduce((a,b)=>a+b.score,0)/h1.length;
+    const a2=h2.reduce((a,b)=>a+b.score,0)/h2.length;
+    const drop=Math.round(a1-a2);
+    if(drop>15) vdText=` Vigilance decrement detected: performance dropped ~${drop} points in the second half — typical attention decay. Shorter sessions may help.`;
+    else if(drop<-5) vdText=` Your focus actually improved as the session progressed — a positive warming-up effect.`;
+    else vdText=` Attention stayed relatively stable throughout — no significant vigilance decrement.`;
+  }
+
+  // Save session
+  const bl=getBaseline();
+  const prevSpan=getHistory().slice(-5).filter(h=>h.avgSpan).map(h=>h.avgSpan);
+  const prevAvg=prevSpan.length?Math.round(prevSpan.reduce((a,b)=>a+b,0)/prevSpan.length):0;
+  saveSession({focusScore,quizPct,avgSpan,topics:valid.length,level:complexityLevel});
+
+  // Title
+  const rTitle=focusScore>=75?'Sharp <em>session.</em>':focusScore>=50?'Solid <em>effort.</em>':'Room to <em>grow.</em>';
+  document.getElementById('rTitle').innerHTML=rTitle;
+
+  // Stats
+  document.getElementById('rStats').innerHTML=`
+    <div class="stat-cell"><span class="stat-n" style="color:${scoreColor(focusScore)}">${focusScore}</span><span class="stat-l">Focus Score</span></div>
+    <div class="stat-cell"><span class="stat-n">${quizPct}%</span><span class="stat-l">Quiz Recall</span></div>
+    <div class="stat-cell"><span class="stat-n">${avgSpan}s</span><span class="stat-l">Avg Read Span</span></div>
+  `;
+
+  // Span box
+  const improvement=prevAvg>0?avgSpan-prevAvg:null;
+  const sb=document.getElementById('rSpanBox');
+  if(improvement!==null&&prevAvg>0){
+    const up=improvement>=0;
+    sb.innerHTML=`<div class="span-arrow">${up?'📈':'📉'}</div><div class="span-text"><div class="span-val" style="color:${up?'var(--green)':'var(--red)'}">${up?'+':''}${improvement}s vs. last sessions</div><div class="span-sub">Average focus span moved from ${prevAvg}s → ${avgSpan}s</div></div>`;
+  } else {
+    sb.innerHTML=`<div class="span-arrow">🎯</div><div class="span-text"><div class="span-val">First baseline: ${avgSpan}s avg span</div><div class="span-sub">Complexity: Level ${complexityLevel} · ${valid.length} topics completed</div></div>`;
+  }
+
+  // Timeline
+  const tl=document.getElementById('rTimeline');
+  tl.innerHTML='';
+  topicResults.forEach(r=>{
+    const sc=r.skipped?0:r.score;
+    const row=document.createElement('div');
+    row.className='tl-row';
+    row.innerHTML=`<span class="tl-name">${r.topic}</span><div class="tl-bg"><div class="tl-fill" style="width:${sc}%;background:${scoreColor(sc)}"></div></div><span class="tl-lbl">${r.skipped?'—':sc}</span>`;
+    tl.appendChild(row);
+  });
+
+  // Verdict
+  const missed=topicResults.filter(r=>!r.quizCorrect&&!r.skipped).map(r=>r.topic);
+  let verdict='';
+  if(focusScore>=75) verdict=`Strong session. Recall accuracy of ${quizPct}% reflects genuine engagement with the material.${vdText}`;
+  else if(focusScore>=55) verdict=`Decent session. ${missed.length>0?`A few topics didn't stick — consider revisiting ${missed.slice(0,2).join(', ')}.`:''} ${vdText}`;
+  else verdict=`Attention was fragmented. Quiz recall of ${quizPct}% suggests reading without absorbing. Try a shorter session next time.${vdText}`;
+  document.getElementById('rVerdict').textContent=verdict;
+
+  // History trend
+  const hist=getHistory();
+  if(hist.length>1){
+    const ts=document.getElementById('rTrendSec');
+    ts.style.display='block';
+    const bars=document.getElementById('rTrendBars');
+    bars.innerHTML='';
+    const recent=hist.slice(-12);
+    const maxScore=Math.max(...recent.map(h=>h.focusScore||0),1);
+    recent.forEach((h,i)=>{
+      const b=document.createElement('div');
+      b.className='tr-bar'+(i===recent.length-1?' cur':'');
+      b.style.height=Math.max(4,Math.round((h.focusScore/maxScore)*60))+'px';
+      b.title=`Score: ${h.focusScore}`;
+      bars.appendChild(b);
+    });
+  }
+
+  showScreen('sResults');
+}
+
+function reviewMissed(){
+  const missed=topicResults.filter(r=>!r.quizCorrect&&!r.skipped).map(r=>r.topic);
+  if(!missed.length){alert('No missed topics!');return;}
+  sessionTopics=UTOPICS.filter(t=>missed.includes(t.name));
+  curIdx=0; topicResults=[];
+  showScreen('sLearn');
+  loadCard(0);
+}
+
+// ═══════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════
+function scoreColor(s){return s>=70?'var(--green)':s>=45?'var(--amber)':'var(--red)'}
+function spanColor(s){return s>=45?'var(--green)':s>=20?'var(--amber)':'var(--red)'}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+loadHomeStats();
+// auto-select first length button
+document.querySelector('.len-btn').click();
+</script>
+
+
+</body></html>
